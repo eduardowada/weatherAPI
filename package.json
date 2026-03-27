@@ -1,0 +1,16 @@
+{
+  "name": "weatherapi",
+  "version": "1.0.0",
+  "description": "Arquivos:",
+  "main": "exemplo.js",
+  "scripts": {
+    "test": "jest",
+    "start:web": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.3.0"
+  }
+}

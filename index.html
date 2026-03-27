@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clima Agora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./ui.css" />
+  </head>
+  <body>
+    <div class="background-glow" aria-hidden="true"></div>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Open-Meteo Weather Client</p>
+        <h1>Clima em segundos para qualquer cidade</h1>
+        <p class="subtext">
+          Digite uma cidade e veja temperatura, umidade e vento com uma
+          interface limpa e direta.
+        </p>
+      </section>
+
+      <section class="panel">
+        <form id="weather-form" class="weather-form">
+          <label for="city-input">Cidade</label>
+          <div class="input-row">
+            <input
+              id="city-input"
+              name="city"
+              type="text"
+              placeholder="Ex.: Rio de Janeiro"
+              autocomplete="off"
+              required
+            />
+            <button id="search-btn" type="submit">Buscar</button>
+          </div>
+        </form>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <article id="result-card" class="result-card hidden" aria-live="polite">
+          <header>
+            <h2 id="result-city">-</h2>
+            <p id="result-description">-</p>
+          </header>
+
+          <div class="metrics">
+            <div class="metric">
+              <span class="label">Temperatura</span>
+              <strong id="result-temp">-</strong>
+            </div>
+            <div class="metric">
+              <span class="label">Umidade</span>
+              <strong id="result-humidity">-</strong>
+            </div>
+            <div class="metric">
+              <span class="label">Vento</span>
+              <strong id="result-wind">-</strong>
+            </div>
+          </div>
+        </article>
+
+        <section
+          id="forecast-section"
+          class="forecast-section hidden"
+          aria-live="polite"
+        >
+          <h3>Previsao para 5 dias</h3>
+          <div id="forecast-grid" class="forecast-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./ui.js"></script>
+  </body>
+</html>

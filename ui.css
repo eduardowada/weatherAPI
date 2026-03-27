@@ -1,0 +1,454 @@
+:root {
+  --bg-top: #0b132b;
+  --bg-mid: #1c2541;
+  --bg-bottom: #3a506b;
+  --surface: rgba(255, 255, 255, 0.12);
+  --surface-border: rgba(255, 255, 255, 0.25);
+  --text-main: #f7fbff;
+  --text-soft: #e2ecf8;
+  --accent: #ffd166;
+  --accent-strong: #ffb703;
+  --danger: #ff6b6b;
+  --success: #80ed99;
+  --shadow: 0 20px 45px rgba(9, 14, 31, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Outfit", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(255, 209, 102, 0.15),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(128, 237, 153, 0.12),
+      transparent 28%
+    ),
+    linear-gradient(
+      160deg,
+      var(--bg-top) 0%,
+      var(--bg-mid) 42%,
+      var(--bg-bottom) 100%
+    );
+}
+
+.background-glow {
+  position: fixed;
+  inset: -20vmax;
+  background: conic-gradient(
+    from 120deg,
+    rgba(255, 183, 3, 0.15),
+    rgba(128, 237, 153, 0.08),
+    rgba(59, 130, 246, 0.14),
+    rgba(255, 183, 3, 0.15)
+  );
+  filter: blur(80px);
+  z-index: -1;
+  animation: spin 28s linear infinite;
+}
+
+.app-shell {
+  width: min(1040px, calc(100% - 2rem));
+  margin: 2rem auto;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.hero {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0.03)
+  );
+  border: 1px solid var(--surface-border);
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  animation: enter 0.55s ease-out both;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: "IBM Plex Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
+.hero h1 {
+  margin: 0.5rem 0 0.45rem;
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+  line-height: 1.1;
+}
+
+.subtext {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 24px;
+  padding: 1.6rem;
+  box-shadow: var(--shadow);
+  animation: enter 0.72s ease-out both;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.weather-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.weather-form label {
+  font-family: "IBM Plex Mono", monospace;
+  letter-spacing: 0.03em;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.input-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.7rem;
+}
+
+input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 14px;
+  background: rgba(8, 14, 24, 0.38);
+  color: var(--text-main);
+  font-size: 1rem;
+  padding: 0.85rem 0.95rem;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+input::placeholder {
+  color: rgba(232, 238, 247, 0.62);
+}
+
+input:focus {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid rgba(255, 209, 102, 0.9);
+  outline-offset: 2px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 0 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    filter 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.status {
+  min-height: 1.4rem;
+  margin: 0.95rem 0 0;
+  color: var(--text-soft);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.status.success {
+  color: var(--success);
+}
+
+.result-card {
+  margin-top: 0.8rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+  animation: rise 0.3s ease-out;
+}
+
+.result-card h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.result-card p {
+  margin: 0.2rem 0 0;
+  color: var(--text-soft);
+}
+
+.metrics {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metric {
+  padding: 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.metric .label {
+  display: block;
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  margin-bottom: 0.2rem;
+}
+
+.metric strong {
+  font-size: 1.28rem;
+  font-weight: 800;
+}
+
+.forecast-section {
+  margin-top: 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.14);
+  padding: 1rem;
+  animation: rise 0.3s ease-out;
+}
+
+.forecast-section h3 {
+  margin: 0 0 0.8rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.forecast-grid {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+}
+
+.forecast-day {
+  padding: 0.82rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.forecast-day .day {
+  display: block;
+  margin-bottom: 0.22rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+.forecast-day .desc {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-soft);
+  font-size: 0.84rem;
+  min-height: 1.25em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.forecast-day .temp {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 0.28rem;
+}
+
+.forecast-day .meta {
+  display: block;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+}
+
+.skeleton {
+  position: relative;
+  color: transparent !important;
+  user-select: none;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.1) 8%,
+    rgba(255, 255, 255, 0.34) 18%,
+    rgba(255, 255, 255, 0.1) 33%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.15s linear infinite;
+}
+
+#result-city.skeleton {
+  min-height: 1.4em;
+  width: 58%;
+}
+
+#result-description.skeleton {
+  min-height: 1.15em;
+  width: 42%;
+}
+
+#result-temp.skeleton,
+#result-humidity.skeleton,
+#result-wind.skeleton {
+  min-height: 1.2em;
+  width: 78%;
+}
+
+.forecast-day-skeleton .day,
+.forecast-day-skeleton .desc,
+.forecast-day-skeleton .temp,
+.forecast-day-skeleton .meta {
+  display: block;
+}
+
+.forecast-day-skeleton .day {
+  min-height: 0.9em;
+  width: 55%;
+  margin-bottom: 0.45rem;
+}
+
+.forecast-day-skeleton .desc {
+  min-height: 0.95em;
+  width: 90%;
+  margin-bottom: 0.55rem;
+}
+
+.forecast-day-skeleton .temp {
+  min-height: 1.1em;
+  width: 84%;
+  margin-bottom: 0.45rem;
+}
+
+.forecast-day-skeleton .meta {
+  min-height: 0.85em;
+  width: 70%;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+@media (max-width: 740px) {
+  .app-shell {
+    width: min(100%, calc(100% - 1rem));
+    margin: 0.85rem auto;
+    gap: 0.95rem;
+  }
+
+  .hero,
+  .panel {
+    padding: 1.05rem;
+    border-radius: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.55rem, 6.3vw, 2.15rem);
+  }
+
+  .input-row {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(72%, 1fr);
+    overflow-x: auto;
+    padding-bottom: 0.2rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .forecast-day {
+    scroll-snap-align: start;
+  }
+}
